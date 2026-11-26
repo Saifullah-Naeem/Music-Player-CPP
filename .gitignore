@@ -1,0 +1,28 @@
+# Build outputs
+build/
+debug/
+release/
+Makefile
+Makefile.Debug
+Makefile.Release
+.qmake.stash
+*.o
+*.obj
+*.exe
+*.app
+moc_*
+ui_*
+qrc_*
+MusicPlayer
+
+# IDE / User files
+*.pro.user
+.qtcreator/*.user
+.vscode/
+
+# Runtime user playlist data
+playlist.txt
+
+# Unused legacy draft
+player.h
+player.cpp
