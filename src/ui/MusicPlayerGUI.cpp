@@ -16,8 +16,10 @@ MusicPlayerGUI::MusicPlayerGUI(QWidget* parent) : QWidget(parent) {
     rateIndex = 1; // 1.0x
 
     // --- 1. PORTABLE ASSET & STORAGE PATHS ---
-    iconPath = resolveAssetDir("MediaControl");
-    appPath = resolveAssetDir("MediaPlayer");
+    iconPath = resolveAssetDir("assets/icons/controls");
+    if (!QDir(iconPath).exists()) iconPath = resolveAssetDir("MediaControl");
+    appPath = resolveAssetDir("assets/icons/app");
+    if (!QDir(appPath).exists()) appPath = resolveAssetDir("MediaPlayer");
     ctrl.initializeStorage(resolvePlaylistFilePath().toStdString());
 
     // --- 2. WINDOW ICON ---
@@ -460,6 +462,7 @@ QString MusicPlayerGUI::resolveAssetDir(const QString& dirName) const {
     const QStringList candidates = {
         QCoreApplication::applicationDirPath() + "/" + dirName,
         QCoreApplication::applicationDirPath() + "/../" + dirName,
+        QCoreApplication::applicationDirPath() + "/../../" + dirName,
         QDir::currentPath() + "/" + dirName,
         QDir::currentPath() + "/../" + dirName
     };
@@ -472,9 +475,12 @@ QString MusicPlayerGUI::resolveAssetDir(const QString& dirName) const {
 }
 
 QString MusicPlayerGUI::resolvePlaylistFilePath() const {
-    QDir mediaParent(QFileInfo(iconPath).absolutePath());
-    if (mediaParent.cdUp() && mediaParent.exists()) {
-        return mediaParent.filePath("playlist.txt");
+    QDir rootDir(QFileInfo(iconPath).absolutePath());
+    for (int i = 0; i < 4; ++i) {
+        if (rootDir.exists("QTtest.pro") || rootDir.exists("assets")) {
+            return rootDir.filePath("playlist.txt");
+        }
+        if (!rootDir.cdUp()) break;
     }
     return QDir::current().filePath("playlist.txt");
 }

@@ -19,8 +19,8 @@
 #include <QUrl>
 #include <QVBoxLayout>
 #include <QWidget>
-#include "AudioPlayer.h"
-#include "MusicController.h"
+#include "audio/AudioPlayer.h"
+#include "core/MusicController.h"
 
 class ClickableSlider : public QSlider {
     Q_OBJECT

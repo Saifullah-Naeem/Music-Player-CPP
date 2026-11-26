@@ -1,5 +1,7 @@
 # Build outputs
 build/
+build-*/
+cmake-build-*/
 debug/
 release/
 Makefile
